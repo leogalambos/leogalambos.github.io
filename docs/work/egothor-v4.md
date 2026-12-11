@@ -1,23 +1,27 @@
 ---
 title: EGOTHOR v4
-description: Deterministic resident search and top-K retrieval for regulated information systems, where clearance, classification, integrity and compartments shape what may be returned.
+description: An embeddable Java full-text search library and a search service for regulated environments, with separate access policies for indexes and source documents.
 hide:
   - navigation
 ---
 <div class="project-lead is-violet">
   <div class="project-art" aria-hidden="true"><img src="../../assets/img/art-egothor.webp" alt="" loading="eager" decoding="async"></div>
   <div class="project-lead-breadcrumb"><a href="../">← All projects</a><span>EGOTHOR · SEARCH</span></div>
-  <div class="lead-columns"><div><p class="overline">REGULATED INFORMATION RETRIEVAL</p><h1>EGOTHOR v4</h1><p class="project-punchline">Search is not complete until disclosure is authorized.</p><p>Deterministic resident search and top-K retrieval for regulated information systems, where clearance, classification, integrity and compartments shape what may be returned.</p><div class="lead-links"><a href="https://www.egothor.org/projects/egothor-v4/">Public preview ↗</a></div></div><div class="big-mark" aria-hidden="true">E4</div></div>
+  <div class="lead-columns"><div><p class="overline">FULL-TEXT SEARCH · INFORMATION GOVERNANCE</p><h1>EGOTHOR v4</h1><p class="project-punchline">Embedded search and shared search for regulated environments.</p><p>Embed a Java full-text search library in an application or deploy a shared service with separate access policies for indexes and source documents.</p><div class="lead-links"><a href="https://www.egothor.org/v4/">Project documentation ↗</a><a href="https://github.com/Egothor/v4">Source repository ↗</a></div></div><div class="big-mark" aria-hidden="true">E4</div></div>
 </div>
 <div class="project-prose" markdown="1">
-## Research direction
+## Search and access control
 
-The core research problem is **authorization-aware information retrieval**: matching content is insufficient if the result should not be disclosed to the requesting user. The public concept encompasses clearance, classification, integrity, compartments and conflict boundaries, aligned with deterministic top-K retrieval.
+- **Search Kernel.** The embeddable Java 25 library supports persistent indexes, Boolean queries, phrase and ordered proximity search, and top-K ranking with BM25 or TF-IDF. Each query runs against a pinned index generation. Applications that embed the kernel provide their own access control. [Search Kernel documentation](https://www.egothor.org/v4/kernel/)
+- **Search Server.** The HTTP API and browser client use server-side authorization for index operations. Configurable index-level policies can account for clearance, classification, compartments and integrity, with Bell–LaPadula-style confidentiality rules, Biba-style integrity rules and optional conflict-of-interest controls. [Search Server security model](https://www.egothor.org/v4/search-server/security-model/)
+- **Document Store and Document Server.** The store retains original sources with version history and provenance. The document service applies its own access policy when a user requests a stored source. [Document Store documentation](https://www.egothor.org/v4/document-store/)
 
-This is a **private beta**; a public open-source release is planned. No publicly linked peer-reviewed manuscript is claimed here. For public status, consult the [project overview](https://www.egothor.org/projects/egothor-v4/).
+[Explore the architecture map ↗](https://www.egothor.org/v4/architecture-map/)
 
 ## Continuity
 
-The project revives the Egothor search-engine line first developed in 1998. Its current design targets information-governance constraints not central to the original engine. For the earlier Java full-text search and stemming work, see the [historical portfolio](heritage.md).
+The project continues the Egothor search-engine line first developed in 1998 and extends it to regulated deployments. For the earlier Java full-text search and stemming work, see the [historical portfolio](heritage.md).
+
+<!-- Content owner: Leo Galambos. Review by: 2027-10-25. Sources: official EGOTHOR v4 documentation and public repository. -->
 </div>
 <div class="next-project"><a href="../">← Project overview</a><a href="../j7m/">Next: J7M →</a></div>
