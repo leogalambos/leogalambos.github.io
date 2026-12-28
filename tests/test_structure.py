@@ -11,7 +11,7 @@ DOCS = ROOT / 'docs'
 class SiteStructureTests(unittest.TestCase):
     def test_pages_exist(self):
         pages = ('index.md', 'about.md', 'contact.md', 'work/index.md',
-                 'work/jai.md', 'work/j7m.md', 'work/radixor.md', 'work/egothor-v4.md',
+                 'work/jai.md', 'work/savrita.md', 'work/j7m.md', 'work/radixor.md', 'work/egothor-v4.md',
                  'work/zeroecho.md', 'work/conflux.md', 'work/methodatlas.md',
                  'work/heritage.md')
         for relative in pages:
@@ -105,14 +105,14 @@ class SiteStructureTests(unittest.TestCase):
 
     def test_project_navigation_on_homepage(self):
         t = (DOCS / 'index.md').read_text()
-        self.assertEqual(t.count('class="lg-card"'), 7)
+        self.assertEqual(t.count('class="lg-card"'), 8)
         self.assertIn('href="contact/"', t)
         self.assertIn('href="about/"', t)
         self.assertIn('href="work/"', t)
 
-    def test_seven_projects_are_consistent_across_entry_points(self):
+    def test_eight_projects_are_consistent_across_entry_points(self):
         """Every selected project remains reachable from both card collections."""
-        projects = ('jai', 'egothor-v4', 'j7m', 'radixor', 'zeroecho',
+        projects = ('jai', 'egothor-v4', 'savrita', 'j7m', 'radixor', 'zeroecho',
                     'conflux', 'methodatlas')
         for page, prefix in (('index.md', 'work/'), ('work/index.md', '')):
             text = (DOCS / page).read_text()
@@ -120,10 +120,15 @@ class SiteStructureTests(unittest.TestCase):
             for project in projects:
                 with self.subTest(page=page, project=project):
                     self.assertIn(f'href="{prefix}{project}/"', text)
-        self.assertIn('<strong>7</strong><small>Selected projects',
+        self.assertIn('<strong>8</strong><small>Selected projects',
                       (DOCS / 'index.md').read_text())
         self.assertIn('J7M', (DOCS / 'about.md').read_text())
         self.assertIn("'work/j7m/' | url", (ROOT / 'overrides/partials/header.html').read_text())
+        self.assertIn('Savrita', (DOCS / 'about.md').read_text())
+        self.assertIn("'work/savrita/' | url", (ROOT / 'overrides/partials/header.html').read_text())
+        savrita = (DOCS / 'work/savrita.md').read_text()
+        self.assertIn('https://www.egothor.org/savrita/', savrita)
+        self.assertIn('https://github.com/Egothor/savrita', savrita)
         j7m = (DOCS / 'work/j7m.md').read_text()
         self.assertIn('https://www.egothor.org/J7M/', j7m)
         self.assertIn('https://github.com/Egothor/J7M', j7m)
@@ -207,6 +212,7 @@ class SiteStructureTests(unittest.TestCase):
         self.assertEqual(config['theme']['name'], 'material')
         self.assertIn('assets/css/landing.css', config['extra_css'])
         self.assertIn({'MethodAtlas': 'work/methodatlas.md'}, config['nav'][1]['Projects'])
+        self.assertIn({'Savrita': 'work/savrita.md'}, config['nav'][1]['Projects'])
         self.assertIn({'J7M': 'work/j7m.md'}, config['nav'][1]['Projects'])
         self.assertIn({'Contact': 'contact.md'}, config['nav'])
 

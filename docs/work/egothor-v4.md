@@ -24,4 +24,4 @@ The project continues the Egothor search-engine line first developed in 1998 and
 
 <!-- Content owner: Leo Galambos. Review by: 2027-10-25. Sources: official EGOTHOR v4 documentation and public repository. -->
 </div>
-<div class="next-project"><a href="../">← Project overview</a><a href="../j7m/">Next: J7M →</a></div>
+<div class="next-project"><a href="../">← Project overview</a><a href="../savrita/">Next: Savrita →</a></div>
